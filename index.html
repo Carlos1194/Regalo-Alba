@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Para Alba ✦</title>
+  <style>
+    /* =====================================================================
+       VARIABLES — Cambia aquí los colores si lo deseas
+       ===================================================================== */
+    :root {
+      --rose:        #e8b4b8;
+      --rose-light:  #f5dde0;
+      --rose-deep:   #c4788a;
+      --cream:       #fdf9f4;
+      --peach:       #f8d5b4;
+      --lilac:       #d8c4eb;
+      --gold:        #c9a96e;
+      --gold-light:  #e8d5a3;
+      --text-dark:   #3a2530;
+      --text-mid:    #7a5560;
+      --text-soft:   #b09098;
+      --glass:       rgba(255,255,255,0.52);
+      --glass-b:     rgba(255,255,255,0.72);
+      --shadow-r:    rgba(196,120,138,0.18);
+      --shadow-g:    rgba(180,140,80,0.14);
+    }
+
+    /* =====================================================================
+       RESET Y BASE
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Optima', 'Candara', 'Segoe UI', Tahoma, sans-serif;
+      background: #fdf0f2;
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       FONDO ANIMADO
+       ===================================================================== */
+    .bg {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse 80% 65% at 15% 15%, #f7dde2 0%, transparent 65%),
+        radial-gradient(ellipse 65% 80% at 85% 85%, #ede4f5 0%, transparent 65%),
+        radial-gradient(ellipse 75% 55% at 50% 55%, #fdf0e4 0%, transparent 65%),
+        #fdf8f5;
+    }
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(70px); opacity: 0.22; z-index: -1; pointer-events: none;
+    }
+    .orb-1 { width:420px;height:420px;background:var(--rose);top:-120px;left:-120px;
+              animation: ob1 18s ease-in-out infinite alternate; }
+    .orb-2 { width:360px;height:360px;background:var(--lilac);bottom:-90px;right:-90px;
+              animation: ob2 15s ease-in-out infinite alternate; }
+    .orb-3 { width:310px;height:310px;background:var(--peach);top:42%;left:58%;
+              animation: ob3 21s ease-in-out infinite alternate; }
+    @keyframes ob1 { to { transform: translate(70px, 90px); } }
+    @keyframes ob2 { to { transform: translate(-55px, -65px); } }
+    @keyframes ob3 { to { transform: translate(-45px, 35px) scale(1.25); } }
+
+    /* =====================================================================
+       PANTALLA INTRO
+       ===================================================================== */
+    #intro {
+      position: fixed; inset: 0; z-index: 1000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+      backdrop-filter: blur(16px);
+      background: rgba(253,242,245,0.88);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #intro.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .intro-glyph {
+      font-size: 3.2rem; margin-bottom: 1.5rem;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%,100% { transform:scale(1); opacity:.75; }
+      50%      { transform:scale(1.1); opacity:1; }
+    }
+    .intro-title {
+      font-family: 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size: clamp(1.55rem,5vw,2.3rem);
+      color: var(--text-dark); letter-spacing:.02em; margin-bottom:.7rem;
+    }
+    .intro-sub {
+      font-size: clamp(.85rem,2.5vw,1rem);
+      color: var(--text-mid); font-style:italic;
+      max-width:320px; line-height:1.75; margin-bottom:2.5rem;
+    }
+
+    /* Campo contraseña */
+    #pw-wrap {
+      display:flex; flex-direction:column; align-items:center;
+      gap:.65rem; width:100%; max-width:290px; margin-bottom:1.4rem;
+    }
+    #pw-input {
+      width:100%; padding:.8rem 1.2rem;
+      border:1.5px solid var(--rose); border-radius:50px;
+      background:rgba(255,255,255,.7); font-family:inherit;
+      font-size:1rem; color:var(--text-dark);
+      text-align:center; outline:none; letter-spacing:.15em;
+      transition:border-color .3s, box-shadow .3s;
+    }
+    #pw-input::placeholder { color:var(--text-soft); letter-spacing:.03em; }
+    #pw-input:focus {
+      border-color:var(--rose-deep);
+      box-shadow:0 0 0 4px rgba(196,120,138,.14);
+    }
+    #pw-err {
+      font-size:.8rem; color:var(--rose-deep);
+      opacity:0; transition:opacity .3s; height:1.1em;
+    }
+    #pw-err.show { opacity:1; }
+
+    .btn-enter {
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.95rem 2.6rem;
+      background:linear-gradient(135deg,var(--rose-deep),var(--rose));
+      color:#fff; border:none; border-radius:50px;
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:1.08rem; letter-spacing:.07em; cursor:pointer;
+      box-shadow:0 8px 30px rgba(196,120,138,.35);
+      transition:transform .25s,box-shadow .25s;
+    }
+    .btn-enter:hover { transform:translateY(-3px); box-shadow:0 14px 38px rgba(196,120,138,.44); }
+    .btn-enter:active { transform:translateY(0); }
+
+    /* =====================================================================
+       CANVAS PARTÍCULAS
+       ===================================================================== */
+    #canvas {
+      position:fixed; inset:0; pointer-events:none;
+      z-index:200; display:none;
+    }
+    #canvas.on { display:block; }
+
+    /* =====================================================================
+       BOTÓN MÚSICA
+       ===================================================================== */
+    #music-btn {
+      position:fixed; bottom:1.5rem; right:1.5rem; z-index:400;
+      width:50px; height:50px; border-radius:50%;
+      background:var(--glass-b); backdrop-filter:blur(12px);
+      border:1.5px solid rgba(200,170,180,.45);
+      box-shadow:0 4px 22px var(--shadow-r);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:1.3rem; line-height:1;
+      transition:transform .25s,box-shadow .25s;
+      display:none; /* shown after login */
+    }
+    #music-btn:hover { transform:scale(1.12); box-shadow:0 8px 32px var(--shadow-r); }
+    #music-btn.playing { animation:mbeat 2.2s ease-in-out infinite; }
+    @keyframes mbeat {
+      0%,100% { box-shadow:0 4px 22px var(--shadow-r); }
+      50%      { box-shadow:0 4px 34px rgba(196,120,138,.45); }
+    }
+
+    /* =====================================================================
+       CONTENIDO PRINCIPAL
+       ===================================================================== */
+    #app { display:none; min-height:100vh; padding:2rem 1.2rem 5rem; }
+    #app.on { display:block; }
+    .wrap { max-width:660px; margin:0 auto; }
+
+    /* =====================================================================
+       HEADER
+       ===================================================================== */
+    .header {
+      text-align:center; padding:3rem 0 2rem;
+      animation:fadeDown 1s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity:0; transform:translateY(-22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .eyebrow {
+      font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
+      color:var(--gold); margin-bottom:1.1rem;
+    }
+    .main-title {
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:clamp(1.9rem,6.5vw,3rem);
+      color:var(--text-dark); line-height:1.2;
+      letter-spacing:-.01em; margin-bottom:.8rem;
+    }
+    .title-ellipsis { color:var(--rose-deep); }
+    .main-sub {
+      font-size:clamp(.85rem,2.5vw,.98rem);
+      color:var(--text-mid); font-style:italic;
+      line-height:1.75; max-width:370px;
+      margin:0 auto 1.6rem;
+    }
+    .nombre {
+      display:inline-block;
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:clamp(2.4rem,8vw,3.8rem);
+      background:linear-gradient(135deg,var(--rose-deep),var(--gold),#d4819a);
+      background-size:200% 200%;
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent;
+      animation:shimmer 4.5s ease-in-out infinite;
+      letter-spacing:.04em;
+    }
+    @keyframes shimmer {
+      0%   { background-position:0% 50%; }
+      50%  { background-position:100% 50%; }
+      100% { background-position:0% 50%; }
+    }
+    .intro-p {
+      font-size:clamp(.83rem,2.2vw,.93rem);
+      color:var(--text-mid); line-height:1.8;
+      max-width:350px; margin:1.5rem auto 0;
+    }
+
+    /* Divisor */
+    .divider {
+      display:flex; align-items:center; gap:1rem;
+      margin:2rem auto; max-width:280px;
+    }
+    .div-line {
+      flex:1; height:1px;
+      background:linear-gradient(90deg,transparent,var(--rose-light),transparent);
+    }
+    .div-dot { color:var(--gold); font-size:.7rem; }
+
+    /* =====================================================================
+       CUENTA ATRÁS
+       ===================================================================== */
+    .cdown { text-align:center; margin:.5rem 0 2rem; animation:fadeUp 1s .3s ease both; }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .cdown-lbl {
+      font-size:.72rem; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--text-soft); margin-bottom:1rem;
+    }
+    .cdown-row { display:flex; justify-content:center; gap:.85rem; flex-wrap:wrap; }
+    .cu {
+      display:flex; flex-direction:column; align-items:center;
+      background:var(--glass); backdrop-filter:blur(14px);
+      border:1px solid var(--glass-b); border-radius:16px;
+      padding:.9rem 1.1rem; min-width:64px;
+      box-shadow:0 4px 22px var(--shadow-r);
+    }
+    .cu-n {
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:clamp(1.8rem,6.5vw,2.5rem);
+      color:var(--rose-deep); line-height:1;
+    }
+    .cu-l {
+      font-size:.64rem; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--text-soft); margin-top:.25rem;
+    }
+    .cdown-done {
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:clamp(1.3rem,4vw,1.7rem);
+      color:var(--rose-deep); font-style:italic;
+      animation:breathe 2.5s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       BARRA DE PROGRESO
+       ===================================================================== */
+    .progress { margin:0 0 2.5rem; animation:fadeUp 1s .5s ease both; }
+    .prog-head {
+      display:flex; justify-content:space-between;
+      align-items:baseline; margin-bottom:.55rem;
+    }
+    .prog-label {
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:1rem; color:var(--text-dark);
+    }
+    .prog-sub { font-size:.76rem; color:var(--text-soft); font-style:italic; }
+    .prog-track {
+      background:rgba(255,255,255,.5); border-radius:50px;
+      height:7px; overflow:hidden;
+      box-shadow:inset 0 2px 6px rgba(0,0,0,.06);
+    }
+    .prog-fill {
+      height:100%; border-radius:50px;
+      background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose-deep));
+      background-size:200% 100%;
+      animation:pshine 3s linear infinite;
+      transition:width 1.4s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes pshine {
+      0%   { background-position:0% 50%; }
+      100% { background-position:200% 50%; }
+    }
+
+    /* =====================================================================
+       TARJETAS
+       ===================================================================== */
+    .cards { display:flex; flex-direction:column; gap:1.2rem; animation:fadeUp 1s .7s ease both; }
+
+    .card {
+      background:var(--glass); backdrop-filter:blur(16px);
+      border:1px solid var(--glass-b); border-radius:24px;
+      padding:1.7rem; box-shadow:0 6px 32px var(--shadow-r);
+      position:relative; overflow:hidden;
+      animation:cardIn .6s ease both;
+    }
+    .card::before {
+      content:''; position:absolute; top:-50px; right:-50px;
+      width:130px; height:130px;
+      background:radial-gradient(circle,rgba(196,120,138,.1),transparent 70%);
+      pointer-events:none;
+    }
+    @keyframes cardIn {
+      from { opacity:0; transform:translateY(28px) scale(.96); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+    .card:nth-child(1){animation-delay:.80s}
+    .card:nth-child(2){animation-delay:.95s}
+    .card:nth-child(3){animation-delay:1.1s}
+    .card:nth-child(4){animation-delay:1.25s}
+    .card:nth-child(5){animation-delay:1.4s}
+
+    /* DESBLOQUEADA */
+    .card.open { cursor:pointer; }
+    .card.open:hover {
+      transform:translateY(-5px) scale(1.012);
+      box-shadow:0 14px 48px var(--shadow-r);
+    }
+    .card.open:active { transform:translateY(-1px) scale(.99); }
+
+    /* BLOQUEADA */
+    .card.lock { cursor:default; opacity:.58; }
+    .card.lock .cc { filter:blur(4px); user-select:none; pointer-events:none; }
+    .card.lock .lock-ov { display:flex; }
+
+    .lock-ov {
+      display:none; position:absolute; inset:0;
+      align-items:center; justify-content:center;
+      flex-direction:column; gap:.45rem;
+      border-radius:24px;
+    }
+    .lock-ico { font-size:1.7rem; opacity:.45; }
+    .lock-lbl { font-size:.73rem; color:var(--text-soft); letter-spacing:.1em; }
+
+    /* EXPANDIDA */
+    .card.expanded {
+      transform:scale(1.018);
+      box-shadow:0 18px 58px rgba(196,120,138,.22);
+    }
+    .card.expanded .detail { max-height:200px; opacity:1; }
+    .card.expanded .tap-h { opacity:0; }
+
+    /* Cabecera tarjeta */
+    .c-head { display:flex; align-items:center; gap:.9rem; margin-bottom:.65rem; }
+    .c-meta { flex:1; }
+    .c-day { font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:.25rem; }
+    .c-title {
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:clamp(1.05rem,3.5vw,1.3rem); color:var(--text-dark);
+    }
+    .c-icon { width:54px; height:54px; flex-shrink:0; }
+
+    .c-text { font-size:clamp(.85rem,2.4vw,.95rem); color:var(--text-mid); line-height:1.78; margin-bottom:.7rem; }
+
+    .c-poem {
+      font-size:.78rem; color:var(--text-soft); font-style:italic;
+      font-weight:300; border-left:2px solid var(--rose);
+      padding-left:.7rem; line-height:1.6;
+    }
+
+    .detail {
+      max-height:0; opacity:0; overflow:hidden;
+      transition:max-height .55s ease, opacity .5s ease;
+    }
+
+    .tap-h {
+      display:flex; align-items:center; gap:.35rem;
+      font-size:.7rem; color:var(--text-soft);
+      margin-top:.7rem; opacity:.65;
+      transition:opacity .3s;
+    }
+
+    /* =====================================================================
+       TARJETA FINAL — SOBRE
+       ===================================================================== */
+    .card.final {
+      background:linear-gradient(135deg,rgba(255,248,238,.76),rgba(232,213,163,.28),rgba(255,248,238,.76));
+      border-color:rgba(201,169,110,.38);
+    }
+
+    .env-area { display:flex; flex-direction:column; align-items:center; padding:.75rem 0; }
+
+    /* Contenedor del sobre */
+    .env-wrap {
+      position:relative; width:230px; cursor:pointer;
+      margin:.4rem auto 0;
+      transition:transform .3s;
+    }
+    .env-wrap:hover:not(.opened) { transform:scale(1.04); }
+
+    /* Sobre usando divs */
+    .env-box {
+      position:relative; width:230px; height:155px;
+    }
+    /* Cuerpo */
+    .env-body-bg {
+      position:absolute; inset:0;
+      background:#fdf5ea; border:1.5px solid #e8d5a3;
+      border-radius:6px 6px 8px 8px;
+    }
+    /* Triángulos interiores */
+    .env-tri-l {
+      position:absolute; left:0; bottom:0;
+      width:0; height:0;
+      border-bottom:155px solid #f5e8d0;
+      border-right:115px solid transparent;
+      border-radius:0 0 0 6px;
+    }
+    .env-tri-r {
+      position:absolute; right:0; bottom:0;
+      width:0; height:0;
+      border-bottom:155px solid #f5e8d0;
+      border-left:115px solid transparent;
+      border-radius:0 0 6px 0;
+    }
+    /* Sello */
+    .env-seal {
+      position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+      width:34px; height:34px; border-radius:50%;
+      background:linear-gradient(135deg,var(--gold-light),var(--gold));
+      display:flex; align-items:center; justify-content:center;
+      font-size:.85rem; color:#fff;
+      box-shadow:0 2px 8px rgba(180,140,80,.3);
+      z-index:2;
+    }
+    /* Solapa superior — LA CLAVE de la animación */
+    .env-flap {
+      position:absolute; top:0; left:0; right:0;
+      width:0; height:0;
+      border-top:78px solid #e8d5a3;
+      border-left:115px solid transparent;
+      border-right:115px solid transparent;
+      transform-origin:top center;
+      transform-style:preserve-3d;
+      transition:transform 1s cubic-bezier(.68,-.4,.32,1.4);
+      z-index:3;
+    }
+    .env-flap::after { /* brillo en solapa */
+      content:'';
+      position:absolute;
+      top:-78px; left:-50px;
+      width:60px; height:78px;
+      background:linear-gradient(120deg,rgba(255,255,255,.3),transparent);
+    }
+    .env-wrap.opened .env-flap { transform:rotateX(175deg); }
+
+    /* Carta que emerge */
+    .env-letter {
+      width:100%; max-height:0; overflow:hidden;
+      opacity:0; margin-top:.6rem;
+      transition:max-height 1.4s ease .7s, opacity .9s ease .85s;
+    }
+    .env-letter.up { max-height:600px; opacity:1; }
+
+    .letter-inner {
+      background:rgba(255,252,245,.96);
+      border:1px solid rgba(201,169,110,.28);
+      border-radius:16px; padding:1.7rem;
+      box-shadow:0 10px 44px var(--shadow-g);
+      text-align:center;
+    }
+    .letter-date {
+      font-size:.68rem; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:1rem;
+    }
+    .letter-msg {
+      font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+      font-size:clamp(.98rem,3vw,1.12rem);
+      color:var(--text-dark); line-height:1.9; font-style:italic;
+    }
+    .letter-seal-bottom {
+      font-size:1.8rem; margin-top:1.2rem;
+      animation:breathe 3s ease-in-out infinite;
+    }
+
+    .env-hint {
+      font-size:.76rem; color:var(--text-soft); font-style:italic;
+      margin-top:.5rem; text-align:center;
+      transition:opacity .4s;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .footer { text-align:center; padding:3rem 0 1rem; animation:fadeUp 1s .9s ease both; }
+    .f-line { height:1px; background:linear-gradient(90deg,transparent,var(--rose-light),transparent); margin-bottom:1.5rem; }
+    .f-text { font-size:.76rem; color:var(--text-soft); font-style:italic; letter-spacing:.05em; }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media(max-width:480px){
+      #app { padding:1.4rem .95rem 4.5rem; }
+      .card { padding:1.35rem; }
+      .cu { min-width:56px; padding:.8rem .9rem; }
+      .env-box { width:200px; height:134px; }
+      .env-flap { border-top-width:67px; border-left-width:100px; border-right-width:100px; }
+      .env-tri-l { border-bottom-width:134px; border-right-width:100px; }
+      .env-tri-r { border-bottom-width:134px; border-left-width:100px; }
+      .env-wrap { width:200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FONDO -->
+  <div class="bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- PARTÍCULAS -->
+  <canvas id="canvas"></canvas>
+
+  <!-- AUDIO — Cambia 'musica.mp3' por tu archivo de audio -->
+  <audio id="audio" loop preload="none">
+    <source id="audio-src" src="musica/cancion.mp3." type="audio/mpeg">
+  </audio>
+
+  <!-- Botón música (visible tras login) -->
+  <div id="music-btn" title="Música" onclick="toggleMusic()" role="button" tabindex="0">🎵</div>
+
+  <!-- ===================================================================
+       PANTALLA INTRO
+       =================================================================== -->
+  <div id="intro">
+    <div class="intro-glyph">✦</div>
+    <h1 class="intro-title">Algo bonito te está esperando</h1>
+    <p class="intro-sub">Solo hay que dar el primer paso.</p>
+
+    <!-- Contraseña — se oculta si CONFIG.password está vacío -->
+    <div id="pw-wrap">
+      <input
+        type="password" id="pw-input"
+        placeholder="Una palabra mágica…"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter')enter()"
+      />
+      <span id="pw-err">Eso no era… inténtalo de nuevo 🌸</span>
+    </div>
+
+    <button class="btn-enter" onclick="enter()">
+      <span>Entrar</span>
+      <span>✦</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================
+       APP PRINCIPAL
+       =================================================================== -->
+  <div id="app">
+    <div class="wrap">
+
+      <!-- HEADER -->
+      <header class="header">
+        <p class="eyebrow">✦ &nbsp; para ti &nbsp; ✦</p>
+        <h1 class="main-title">Cada día estás más cerca<span class="title-ellipsis">…</span></h1>
+        <p class="main-sub">Hay cosas que merecen esperar. Y esta, poquito a poco, se va dejando ver.</p>
+        <div class="nombre" id="nombre-el">Alba</div>
+        <p class="intro-p">
+          Cada día se abre una pequeña pista.<br>
+          Algunas cosas bonitas no llegan de golpe…<br>
+          llegan paso a paso.
+        </p>
+      </header>
+
+      <div class="divider"><div class="div-line"></div><div class="div-dot">✦</div><div class="div-line"></div></div>
+
+      <!-- CUENTA ATRÁS -->
+      <section class="cdown">
+        <p class="cdown-lbl">Tiempo hasta el 24 de abril</p>
+        <div class="cdown-row" id="cdown-row"></div>
+      </section>
+
+      <div class="divider"><div class="div-line"></div><div class="div-dot">✦</div><div class="div-line"></div></div>
+
+      <!-- PROGRESO -->
+      <section class="progress">
+        <div class="prog-head">
+          <span class="prog-label" id="prog-lbl">Día 0 de 5</span>
+          <span class="prog-sub"  id="prog-sub">el viaje empieza pronto</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+      </section>
+
+      <!-- TARJETAS -->
+      <div class="cards" id="cards"></div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="f-line"></div>
+        <p class="f-text">Hecho con ilusión, día a día. ✦</p>
+      </footer>
+
+    </div><!-- .wrap -->
+  </div><!-- #app -->
+
+<script>
+/* =========================================================================
+   ██████╗  ██████╗ ███╗   ██╗███████╗██╗ ██████╗
+   ██╔════╝██╔═══██╗████╗  ██║██╔════╝██║██╔════╝
+   ██║     ██║   ██║██╔██╗ ██║█████╗  ██║██║  ███╗
+   ██║     ██║   ██║██║╚██╗██║██╔══╝  ██║██║   ██║
+   ╚██████╗╚██████╔╝██║ ╚████║██║     ██║╚██████╔╝
+    ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝     ╚═╝ ╚═════╝
+   =========================================================================
+   CONFIGURACIÓN — edita aquí fácilmente sin tocar el resto del código
+   ========================================================================= */
+const C = {
+
+  /* ── Nombre de la destinataria ────────────────────────────────────────── */
+  nombre: 'Alba',
+
+  /* ── Contraseña de acceso (déjala '' para desactivar la protección) ───── */
+  password: 'abril24',
+
+  /* ── Ruta/URL del audio (MP3 local o remoto) ─────────────────────────── */
+  audioSrc: 'musica/cancion.mp3',
+  //audioSrc: 'https://tusitio.com/cancion.mp3',  // también puedes usar una URL
+
+  /* ── Días y sus contenidos ───────────────────────────────────────────── */
+  dias: [
+    {
+      fecha:    [2026, 4, 20],   // [AÑO, MES(1-12), DÍA]
+      titulo:   'Día 1',
+      poema:    'Una flor no sabe que es bonita. Simplemente lo es.',
+      texto:    'Empieza algo bonito. A veces una sola flor ya dice que algo especial está en camino.',
+      tipo:     'tulipan'
+    },
+    {
+      fecha:    [2026, 4, 21],
+      titulo:   'Día 2',
+      poema:    'Algunas presencias calientan sin avisar.',
+      texto:    'Hoy se cuela un poco más de luz. Hay personas que tienen esa capacidad de alegrarlo todo sin esfuerzo.',
+      tipo:     'sol'
+    },
+    {
+      fecha:    [2026, 4, 22],
+      titulo:   'Día 3',
+      poema:    'El arte no imita la vida. La revela.',
+      texto:    'No todo lo bonito se explica, a veces se crea. Hay detalles que parecen pequeños, pero cambian por completo el dibujo.',
+      tipo:     'brocha'
+    },
+    {
+      fecha:    [2026, 4, 23],
+      titulo:   'Día 4',
+      poema:    'Los mejores momentos no se explican, se recuerdan.',
+      texto:    'Ya casi está. Hay señales que solo entienden quienes han compartido momentos que se quedan dentro.',
+      tipo:     'palillos'
+    },
+    {
+      fecha:    [2026, 4, 24],
+      titulo:   '24 de abril',
+      poema:    '',
+      /* ── Mensaje final — edítalo aquí ─────────────────────────────────── */
+      texto:    'Desde que te conozco, tu cumpleaños es uno de los días más importantes, ya que ver esa sonrisa infantil y esos nervios no tiene precio. Te quiero.',
+      tipo:     'final'
+    }
+  ]
+};
+
+/* =========================================================================
+   ESTADO
+   ========================================================================= */
+let musicOn = false;
+let envOpened = false;
+
+/* =========================================================================
+   UTILIDADES DE FECHA
+   ========================================================================= */
+function hoy() {
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function fechaCard(arr) {
+  return new Date(arr[0], arr[1]-1, arr[2]);
+}
+function unlocked(arr) {
+  return hoy() >= fechaCard(arr);
+}
+function formatDate(arr) {
+  return fechaCard(arr).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
+}
+function formatDateLong(arr) {
+  return fechaCard(arr).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+/* =========================================================================
+   INTRO / CONTRASEÑA
+   ========================================================================= */
+function enter() {
+  const pass = C.password.trim();
+  if (pass) {
+    const val = (document.getElementById('pw-input').value || '').trim();
+    if (val !== pass) {
+      const err = document.getElementById('pw-err');
+      const inp = document.getElementById('pw-input');
+      err.classList.add('show');
+      inp.style.borderColor = 'var(--rose-deep)';
+      setTimeout(() => { err.classList.remove('show'); inp.style.borderColor = 'var(--rose)'; }, 3200);
+      return;
+    }
+  }
+  // Entrar
+  const intro = document.getElementById('intro');
+  intro.classList.add('gone');
+  setTimeout(() => { intro.style.display = 'none'; }, 900);
+  document.getElementById('app').classList.add('on');
+  document.getElementById('music-btn').style.display = 'flex';
+  document.getElementById('nombre-el').textContent = C.nombre;
+  initApp();
+}
+
+/* =========================================================================
+   MÚSICA
+   ========================================================================= */
+function toggleMusic() {
+  const a = document.getElementById('audio');
+  const b = document.getElementById('music-btn');
+  document.getElementById('audio-src').src = C.audioSrc;
+  a.load();
+  if (musicOn) {
+    a.pause();
+    b.textContent = '🎵';
+    b.classList.remove('playing');
+    musicOn = false;
+  } else {
+    a.play().catch(() => {
+      // El navegador bloqueó la reproducción (necesita interacción)
+    });
+    b.textContent = '🎶';
+    b.classList.add('playing');
+    musicOn = true;
+  }
+}
+
+/* =========================================================================
+   APP
+   ========================================================================= */
+function initApp() {
+  renderCountdown();
+  setInterval(renderCountdown, 1000);
+  renderProgress();
+  renderCards();
+}
+
+/* =========================================================================
+   CUENTA ATRÁS
+   ========================================================================= */
+function renderCountdown() {
+  const final = C.dias[C.dias.length-1];
+  const target = fechaCard(final.fecha);
+  target.setHours(23,59,59,999);
+  const diff = target - new Date();
+  const row = document.getElementById('cdown-row');
+
+  if (diff <= 0) {
+    row.innerHTML = '<p class="cdown-done">✦ El momento ha llegado ✦</p>';
+    return;
+  }
+  const d = Math.floor(diff/(864e5));
+  const h = Math.floor((diff%864e5)/36e5);
+  const m = Math.floor((diff%36e5)/6e4);
+  const s = Math.floor((diff%6e4)/1e3);
+  const pad = n => String(n).padStart(2,'0');
+
+  row.innerHTML = `
+    ${d>0 ? `<div class="cu"><span class="cu-n">${pad(d)}</span><span class="cu-l">días</span></div>` : ''}
+    <div class="cu"><span class="cu-n">${pad(h)}</span><span class="cu-l">horas</span></div>
+    <div class="cu"><span class="cu-n">${pad(m)}</span><span class="cu-l">min</span></div>
+    <div class="cu"><span class="cu-n">${pad(s)}</span><span class="cu-l">seg</span></div>
+  `;
+}
+
+/* =========================================================================
+   PROGRESO
+   ========================================================================= */
+function renderProgress() {
+  const total = C.dias.length;
+  const count = Math.min(C.dias.filter(d => unlocked(d.fecha)).length, total);
+  const pct   = (count/total)*100;
+
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-lbl').textContent  = `Día ${count} de ${total}`;
+
+  const subs = [
+    'el viaje empieza hoy',
+    'poco a poco, pista a pista',
+    'ya va tomando forma…',
+    'cada vez falta menos',
+    '¡ha llegado el momento!'
+  ];
+  document.getElementById('prog-sub').textContent = subs[Math.min(count, subs.length-1)];
+}
+
+/* =========================================================================
+   SVGs
+   ========================================================================= */
+function svg(tipo) {
+  if (tipo==='tulipan') return `
+<svg class="c-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M28 52 Q27.5 40 28 28" stroke="#7db87d" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M28 39 Q19 35 17 25 Q23 27 27 37" fill="#90c890" opacity=".8"/>
+  <path d="M28 39 Q37 35 39 25 Q33 27 29 37" fill="#90c890" opacity=".8"/>
+  <path d="M28 9 Q21 18 21 28 Q24 33 28 33 Q32 33 35 28 Q35 18 28 9Z" fill="#e8b4b8"/>
+  <path d="M21 28 Q13 21 15 11 Q21 15 23 26" fill="#d4819a" opacity=".82"/>
+  <path d="M35 28 Q43 21 41 11 Q35 15 33 26" fill="#d4819a" opacity=".82"/>
+  <ellipse cx="25.5" cy="15" rx="1.8" ry="4.5" fill="white" opacity=".28" transform="rotate(-8 25.5 15)"/>
+</svg>`;
+
+  if (tipo==='sol') return `
+<svg class="c-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#f5a623" stroke-width="1.9" stroke-linecap="round" opacity=".72">
+    <line x1="28" y1="4.5" x2="28" y2="9.5"/>
+    <line x1="28" y1="46.5" x2="28" y2="51.5"/>
+    <line x1="4.5" y1="28" x2="9.5" y2="28"/>
+    <line x1="46.5" y1="28" x2="51.5" y2="28"/>
+    <line x1="11" y1="11" x2="14.5" y2="14.5"/>
+    <line x1="41.5" y1="41.5" x2="45" y2="45"/>
+    <line x1="45" y1="11" x2="41.5" y2="14.5"/>
+    <line x1="14.5" y1="41.5" x2="11" y2="45"/>
+  </g>
+  <circle cx="28" cy="28" r="13.5" fill="#ffd166"/>
+  <circle cx="28" cy="28" r="13.5" fill="url(#sg)"/>
+  <circle cx="23.8" cy="26" r="2" fill="#d4781a"/>
+  <circle cx="32.2" cy="26" r="2" fill="#d4781a"/>
+  <circle cx="24.6" cy="25.2" r=".7" fill="white"/>
+  <circle cx="33" cy="25.2" r=".7" fill="white"/>
+  <path d="M22.5 31.5 Q28 37 33.5 31.5" stroke="#d4781a" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+  <circle cx="20.5" cy="30.5" r="2.8" fill="#f5a0a0" opacity=".48"/>
+  <circle cx="35.5" cy="30.5" r="2.8" fill="#f5a0a0" opacity=".48"/>
+  <defs>
+    <radialGradient id="sg" cx="38%" cy="33%" r="58%">
+      <stop offset="0%" stop-color="white" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+</svg>`;
+
+  if (tipo==='brocha') return `
+<svg class="c-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="24.5" y="4" width="7" height="27" rx="3.5" fill="#c9a96e"/>
+  <rect x="25.2" y="4.5" width="4" height="26" rx="2" fill="rgba(255,255,255,.3)"/>
+  <rect x="22.5" y="29.5" width="11" height="5.5" rx="1.8" fill="#a8a8a8"/>
+  <rect x="23" y="30" width="10" height="4.5" rx="1.4" fill="rgba(220,220,220,.7)"/>
+  <path d="M22 35 Q19.5 43 21 49.5 Q25 53.5 28 53.5 Q31 53.5 35 49.5 Q36.5 43 34 35Z" fill="#e8b4b8"/>
+  <path d="M24.5 36.5 Q23.5 43 24.5 48.5" stroke="white" stroke-width=".9" stroke-linecap="round" opacity=".38"/>
+  <path d="M28 36.5 Q28 43 28 49" stroke="white" stroke-width=".9" stroke-linecap="round" opacity=".38"/>
+  <path d="M31.5 36.5 Q32.5 43 31.5 48.5" stroke="white" stroke-width=".9" stroke-linecap="round" opacity=".38"/>
+  <ellipse cx="28" cy="51" rx="4.5" ry="1.8" fill="#c97d8a" opacity=".55"/>
+</svg>`;
+
+  if (tipo==='palillos') return `
+<svg class="c-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="11" y="5" width="4.5" height="46" rx="2.25"
+        transform="rotate(-11 13 28)" fill="#c9a96e"/>
+  <rect x="11.6" y="5.5" width="2.5" height="45" rx="1.25"
+        transform="rotate(-11 13 28)" fill="rgba(255,255,255,.35)"/>
+  <ellipse cx="9.5" cy="50" rx="1.8" ry="2.8"
+           transform="rotate(-11 9.5 50)" fill="#8b6840"/>
+  <rect x="40.5" y="5" width="4.5" height="46" rx="2.25"
+        transform="rotate(11 43 28)" fill="#c9a96e"/>
+  <rect x="41.1" y="5.5" width="2.5" height="45" rx="1.25"
+        transform="rotate(11 43 28)" fill="rgba(255,255,255,.35)"/>
+  <ellipse cx="46.5" cy="50" rx="1.8" ry="2.8"
+           transform="rotate(11 46.5 50)" fill="#8b6840"/>
+</svg>`;
+
+  return '';
+}
+
+/* =========================================================================
+   TARJETAS
+   ========================================================================= */
+function cardLocked(d, i) {
+  return `
+<div class="card lock" id="card-${i}">
+  <div class="cc">
+    <div class="c-head">
+      <div class="c-meta">
+        <div class="c-day">${formatDate(d.fecha)}</div>
+        <div class="c-title">${d.titulo}</div>
+      </div>
+      ${svg(d.tipo)}
+    </div>
+    <p class="c-text">Todavía no… pero pronto llegará su momento.</p>
+    <p class="c-poem">La espera también es parte del regalo.</p>
+  </div>
+  <div class="lock-ov">
+    <span class="lock-ico">🔒</span>
+    <span class="lock-lbl">Se abre el ${formatDate(d.fecha)}</span>
+  </div>
+</div>`;
+}
+
+function cardOpen(d, i) {
+  return `
+<div class="card open" id="card-${i}" onclick="toggle(this)">
+  <div class="c-head">
+    <div class="c-meta">
+      <div class="c-day">${formatDate(d.fecha)}</div>
+      <div class="c-title">${d.titulo}</div>
+    </div>
+    ${svg(d.tipo)}
+  </div>
+  <p class="c-text">${d.texto}</p>
+  ${d.poema ? `<p class="c-poem">${d.poema}</p>` : ''}
+  <div class="detail"></div>
+  <div class="tap-h"><span>✦</span><span>Toca para expandir</span></div>
+</div>`;
+}
+
+function cardFinal(d, i) {
+  if (!unlocked(d.fecha)) return cardLocked(d, i);
+  return `
+<div class="card final" id="card-${i}">
+  <div class="c-head">
+    <div class="c-meta">
+      <div class="c-day">${formatDate(d.fecha)}</div>
+      <div class="c-title">${d.titulo}</div>
+    </div>
+  </div>
+  <div class="env-area">
+    <p style="font-size:.84rem;color:var(--text-mid);font-style:italic;margin-bottom:1rem;text-align:center;">
+      Ha llegado el momento…
+    </p>
+    <div class="env-wrap" id="env-wrap" onclick="openEnv()">
+      <div class="env-box">
+        <div class="env-body-bg"></div>
+        <div class="env-tri-l"></div>
+        <div class="env-tri-r"></div>
+        <div class="env-seal">✦</div>
+        <div class="env-flap"></div>
+      </div>
+    </div>
+    <p class="env-hint" id="env-hint">Toca el sobre para abrirlo ✦</p>
+    <div class="env-letter" id="env-letter">
+      <div class="letter-inner">
+        <p class="letter-date">${formatDateLong(d.fecha)}</p>
+        <p class="letter-msg">${d.texto}</p>
+        <div class="letter-seal-bottom">✦</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function toggle(el) {
+  el.classList.toggle('expanded');
+}
+
+function renderCards() {
+  const g = document.getElementById('cards');
+  g.innerHTML = C.dias.map((d,i) => {
+    if (d.tipo === 'final') return cardFinal(d,i);
+    if (unlocked(d.fecha))  return cardOpen(d,i);
+    return cardLocked(d,i);
+  }).join('');
+}
+
+/* =========================================================================
+   SOBRE
+   ========================================================================= */
+function openEnv() {
+  if (envOpened) return;
+  envOpened = true;
+
+  const wrap   = document.getElementById('env-wrap');
+  const letter = document.getElementById('env-letter');
+  const hint   = document.getElementById('env-hint');
+
+  // Pequeño temblor
+  wrap.style.transition = 'transform .15s';
+  wrap.style.transform  = 'scale(1.06) rotate(-1deg)';
+  setTimeout(() => {
+    wrap.style.transform = 'scale(1.06) rotate(1deg)';
+    setTimeout(() => {
+      wrap.style.transform  = 'scale(1)';
+      wrap.style.transition = 'transform .4s ease';
+    }, 120);
+  }, 120);
+
+  // Abrir solapa
+  setTimeout(() => {
+    wrap.classList.add('opened');
+  }, 200);
+
+  // Carta sube
+  setTimeout(() => {
+    letter.classList.add('up');
+    if (hint) hint.style.opacity = '0';
+  }, 900);
+
+  // Partículas
+  setTimeout(startParticles, 1400);
+}
+
+/* =========================================================================
+   PARTÍCULAS
+   ========================================================================= */
+function startParticles() {
+  const cvs = document.getElementById('canvas');
+  cvs.classList.add('on');
+  cvs.width  = window.innerWidth;
+  cvs.height = window.innerHeight;
+  const ctx = cvs.getContext('2d');
+
+  const syms   = ['✦','♡','✿','·','˚','✧'];
+  const colors = ['#e8b4b8','#c9a96e','#d8c4eb','#f8d5b4','#f5dde0','#ffd6a0'];
+  const pts = Array.from({length:65}, () => ({
+    x:   Math.random()*cvs.width,
+    y:   cvs.height + Math.random()*180,
+    vx:  (Math.random()-.5)*1.1,
+    vy:  -(Math.random()*2+.7),
+    a:   Math.random()*.55+.2,
+    sz:  Math.random()*14+7,
+    sym: syms[Math.floor(Math.random()*syms.length)],
+    col: colors[Math.floor(Math.random()*colors.length)]
+  }));
+
+  let f = 0;
+  function draw() {
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    f++;
+    pts.forEach(p => {
+      p.x  += p.vx + Math.sin(f*.02+p.y*.01)*.28;
+      p.y  += p.vy;
+      p.a  -= .0012;
+      if (p.a<=0) {
+        p.a  = Math.random()*.5+.2;
+        p.x  = Math.random()*cvs.width;
+        p.y  = cvs.height+20;
+      }
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle   = p.col;
+      ctx.font        = `${p.sz}px serif`;
+      ctx.textAlign   = 'center';
+      ctx.fillText(p.sym, p.x, p.y);
+    });
+    ctx.globalAlpha = 1;
+    if (f<650) requestAnimationFrame(draw);
+    else cvs.classList.remove('on');
+  }
+  draw();
+}
+
+/* =========================================================================
+   ARRANQUE
+   ========================================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  // Si no hay contraseña, ocultar campo
+  if (!C.password.trim()) {
+    document.getElementById('pw-wrap').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
