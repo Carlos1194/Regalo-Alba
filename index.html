@@ -515,6 +515,16 @@
       .env-tri-r { border-bottom-width:134px; border-left-width:100px; }
       .env-wrap { width:200px; }
     }
+    .foto-wrap {
+  margin-top: 1rem;
+}
+
+.foto-dia {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12);
+}
   </style>
 </head>
 <body>
@@ -630,7 +640,7 @@ const C = {
   nombre: 'Alba',
 
   /* ── Contraseña de acceso (déjala '' para desactivar la protección) ───── */
-  password: 'abril24',
+  password: 'perrosalchicha',
 
   /* ── Ruta/URL del audio (MP3 local o remoto) ─────────────────────────── */
   audioSrc: 'musica/cancion.mp3',
@@ -923,7 +933,9 @@ function cardOpen(d, i) {
   </div>
   <p class="c-text">${d.texto}</p>
   ${d.poema ? `<p class="c-poem">${d.poema}</p>` : ''}
-  <div class="detail"></div>
+  <div class="detail">
+    ${getFoto(i)}
+  </div>
   <div class="tap-h"><span>✦</span><span>Toca para expandir</span></div>
 </div>`;
 }
@@ -1071,6 +1083,24 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('pw-wrap').style.display = 'none';
   }
 });
+function getFoto(i) {
+  const fotos = [
+    'fotos/1.jpeg',
+    'fotos/2.jpeg',
+    'fotos/3.jpeg',
+    'fotos/4.jpeg'
+  ];
+
+  if (i < fotos.length) {
+    return `
+      <div class="foto-wrap">
+        <img src="${fotos[i]}" class="foto-dia">
+      </div>
+    `;
+  }
+
+  return '';
+}
 </script>
 </body>
 </html>
